@@ -236,6 +236,16 @@
   background-color: #002b36;
   font-weight: bold;
 }
+.highlight .ge {
+  font-style: italic;
+}
+.highlight .ges {
+  font-weight: bold;
+  font-style: italic;
+}
+.highlight .gs {
+  font-weight: bold;
+}
 .highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv {
   color: #6c71c4;
 }
@@ -702,14 +712,14 @@ This allows the call to technically be a Javascript request instead of a JSON re
 
 <p>Many front-end libraries, including jQuery, make it easy to consume JSONP endpoints. Our examples below use jQuery when demonstrating JSONP calls.</p>
 <h2 id='json-api-endpoints-petitions'>Petitions</h2>
-<h3 id='json-api-endpoints-using-the-json-api-from-an-external-site-get-a-single-petition'>Get a single petition</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+<h3 id='json-api-endpoints-using-the-json-api-from-an-external-site-get-a-single-petition'>Get a single petition</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
   <span class="kd">var</span> <span class="nx">petitionSlug</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">repair-the-yellow-brick-road-1</span><span class="dl">'</span><span class="p">;</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">'</span><span class="s1">https://demo.controlshiftlabs.com/petitions/</span><span class="dl">'</span><span class="o">+</span><span class="nx">petitionSlug</span><span class="o">+</span><span class="dl">'</span><span class="s1">.json</span><span class="dl">'</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">'</span><span class="s1">jsonp</span><span class="dl">'</span><span class="p">,</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -830,10 +840,10 @@ This allows the call to technically be a Javascript request instead of a JSON re
 <div>
 </div>
 
-<h3 id='json-api-endpoints-using-the-json-api-from-an-external-site-get-petition-content'>Get petition content</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">fetch</span><span class="p">(</span><span class="dl">'</span><span class="s1">https://demo.controlshiftlabs.com/api/petitions/repair-the-yellow-brick-road-1/what.json</span><span class="dl">'</span><span class="p">)</span>
-  <span class="p">.</span><span class="nx">then</span><span class="p">((</span><span class="nx">response</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
-    <span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">().</span><span class="nx">then</span><span class="p">((</span><span class="nx">jsonData</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
-      <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">jsonData</span><span class="p">)</span>
+<h3 id='json-api-endpoints-using-the-json-api-from-an-external-site-get-petition-content'>Get petition content</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">fetch</span><span class="p">(</span><span class="dl">'</span><span class="s1">https://demo.controlshiftlabs.com/api/petitions/repair-the-yellow-brick-road-1/what.json</span><span class="dl">'</span><span class="p">)</span>
+  <span class="p">.</span><span class="nf">then</span><span class="p">((</span><span class="nx">response</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="nx">response</span><span class="p">.</span><span class="nf">json</span><span class="p">().</span><span class="nf">then</span><span class="p">((</span><span class="nx">jsonData</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+      <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">jsonData</span><span class="p">)</span>
     <span class="p">})</span>
   <span class="p">})</span>
 </code></pre></div>
@@ -860,13 +870,13 @@ This allows the call to technically be a Javascript request instead of a JSON re
 
 <div></div>
 
-<h3 id='json-api-endpoints-using-the-json-api-from-an-external-site-get-featured-petitions'>Get featured petitions</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+<h3 id='json-api-endpoints-using-the-json-api-from-an-external-site-get-featured-petitions'>Get featured petitions</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">'</span><span class="s1">https://demo.controlshiftlabs.com/petitions/featured.json</span><span class="dl">'</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">'</span><span class="s1">jsonp</span><span class="dl">'</span><span class="p">,</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -1251,13 +1261,13 @@ This allows the call to technically be a Javascript request instead of a JSON re
 
 <div></div>
 <h2 id='json-api-endpoints-categories'>Categories</h2>
-<p><h3 id='json-api-endpoints-petitions-get-list-of-categories'>Get list of categories</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+<p><h3 id='json-api-endpoints-petitions-get-list-of-categories'>Get list of categories</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">https://demo.controlshiftlabs.com/categories.json</span><span class="dl">&#39;</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">jsonp</span><span class="dl">&#39;</span><span class="p">,</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -1335,13 +1345,13 @@ This allows the call to technically be a Javascript request instead of a JSON re
 
 <div></div>
 
-<p><h3 id='json-api-endpoints-petitions-list-petitions-in-a-category'>List petitions in a category</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+<p><h3 id='json-api-endpoints-petitions-list-petitions-in-a-category'>List petitions in a category</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">https://demo.controlshiftlabs.com/categories/oz.json</span><span class="dl">&#39;</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">jsonp</span><span class="dl">&#39;</span><span class="p">,</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -1552,13 +1562,13 @@ This allows the call to technically be a Javascript request instead of a JSON re
 
 <div></div>
 <h2 id='json-api-endpoints-partnerships'>Partnerships</h2>
-<p><h3 id='json-api-endpoints-categories-list-petitions-in-a-partnership'>List petitions in a partnership</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+<p><h3 id='json-api-endpoints-categories-list-petitions-in-a-partnership'>List petitions in a partnership</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">https://demo.controlshiftlabs.com/partnerships/our-awesome-partner/petitions.json</span><span class="dl">&#39;</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">jsonp</span><span class="dl">&#39;</span><span class="p">,</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -1813,14 +1823,14 @@ This allows the call to technically be a Javascript request instead of a JSON re
 
 <div></div>
 
-<h3 id='json-api-endpoints-partnerships-list-petitions-in-an-effort'>List petitions in an effort</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+<h3 id='json-api-endpoints-partnerships-list-petitions-in-an-effort'>List petitions in an effort</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
   <span class="kd">var</span> <span class="nx">effortSlug</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">drivers-licenses-for-all</span><span class="dl">'</span><span class="p">;</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">'</span><span class="s1">https://demo.controlshiftlabs.com/efforts/</span><span class="dl">'</span><span class="o">+</span><span class="nx">effortSlug</span><span class="o">+</span><span class="dl">'</span><span class="s1">.json</span><span class="dl">'</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">'</span><span class="s1">jsonp</span><span class="dl">'</span><span class="p">,</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -2021,17 +2031,17 @@ This allows the call to technically be a Javascript request instead of a JSON re
 
 <div></div>
 
-<p><h3 id='json-api-endpoints-partnerships-search-petitions-in-a-effort'>Search petitions in a effort</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+<p><h3 id='json-api-endpoints-partnerships-search-petitions-in-a-effort'>Search petitions in a effort</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
   <span class="kd">var</span> <span class="nx">effortSlug</span> <span class="o">=</span> <span class="dl">&#39;</span><span class="s1">drivers-licenses-for-all</span><span class="dl">&#39;</span><span class="p">;</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">https://demo.controlshiftlabs.com/efforts/</span><span class="dl">&#39;</span><span class="o">+</span><span class="nx">effortSlug</span><span class="o">+</span><span class="dl">&#39;</span><span class="s1">/lookup/query.json</span><span class="dl">&#39;</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">jsonp</span><span class="dl">&#39;</span><span class="p">,</span>
     <span class="na">data</span><span class="p">:</span> <span class="p">{</span>
       <span class="dl">&#39;</span><span class="s1">location_query</span><span class="dl">&#39;</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">briarcliff manor, ny</span><span class="dl">&#39;</span>
     <span class="p">}</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span> <span class="nx">data</span> <span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span> <span class="nx">data</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -2179,13 +2189,13 @@ Depending on how the effort is configured, you can search either by location, or
 
 <div></div>
 <h2 id='json-api-endpoints-calendars'>Calendars</h2>
-<p><h3 id='json-api-endpoints-efforts-get-calendar-data'>Get calendar data</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nx">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nx">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
-  <span class="nx">$</span><span class="p">.</span><span class="nx">ajax</span><span class="p">({</span>
+<p><h3 id='json-api-endpoints-efforts-get-calendar-data'>Get calendar data</h3><div class="highlight"><pre class="highlight javascript"><code><span class="nf">$</span><span class="p">(</span><span class="nb">document</span><span class="p">).</span><span class="nf">ready</span><span class="p">(</span><span class="kd">function</span><span class="p">(){</span>
+  <span class="nx">$</span><span class="p">.</span><span class="nf">ajax</span><span class="p">({</span>
     <span class="na">url</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">https://demo.controlshiftlabs.com/calendars/national-day-of-action-against-fracking.json</span><span class="dl">&#39;</span><span class="p">,</span>
     <span class="na">dataType</span><span class="p">:</span> <span class="dl">&#39;</span><span class="s1">jsonp</span><span class="dl">&#39;</span><span class="p">,</span>
   <span class="p">})</span>
-  <span class="p">.</span><span class="nx">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+  <span class="p">.</span><span class="nf">done</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
   <span class="p">});</span>
 <span class="p">});</span>
 </code></pre></div>
@@ -7619,6 +7629,7 @@ it is possible to use Facebook to log in to an existing user account.</p>
     </span><span class="nl">"external_facebook_page"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://facebook.com/example"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"external_site"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://example.com/do-not-tax-our-tea"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"goal"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"hidden"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"hide_petition_creator"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"hide_recent_signers"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"hide_signature_form"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
@@ -7870,6 +7881,7 @@ the petition <code>slug</code> is <code>save-our-library</code>.</p>
     </span><span class="nl">"external_facebook_page"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"external_site"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"goal"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"hidden"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"hide_petition_creator"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"hide_recent_signers"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"hide_signature_form"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
@@ -8349,6 +8361,11 @@ All other fields will be left unchanged.</p>
 <td>facebook_share_title</td>
 <td>String</td>
 <td>Custom title used when sharing the petition on Facebook</td>
+</tr>
+<tr>
+<td>hidden</td>
+<td>Boolean</td>
+<td>Whether the petition is hidden from the public. Set to <code>false</code> to unhide a hidden petition. Note: If a petition is not visible to the public because of its moderation status, setting <code>hidden</code> to <code>false</code> does not change that.</td>
 </tr>
 <tr>
 <td>hide_petition_creator</td>
